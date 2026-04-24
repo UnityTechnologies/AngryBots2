@@ -1,2 +1,2 @@
-m_EditorVersion: 2020.2.0b4
-m_EditorVersionWithRevision: 2020.2.0b4 (7b778e331e0b)
+m_EditorVersion: 2022.2.6f1c1
+m_EditorVersionWithRevision: 2022.2.6f1c1 (06ef6b644a95)

@@ -1,8 +1,8 @@
-﻿using UnityEditor;
-using UnityEngine;
-using UnityEngine.UIElements;
+using UnityEditor;
 using UnityEditor.UIElements;
-using UnityEngine.Rendering.Universal;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.UIElements;
 
 public class LWRPAssetSwitcherEditor : EditorWindow
 {
@@ -14,43 +14,24 @@ public class LWRPAssetSwitcherEditor : EditorWindow
         window.titleContent = new GUIContent("LWRP Asset Switcher");
     }
 
-
-    VisualElement m_VisualElementContainer;
-
     public void OnEnable()
     {
         var root = rootVisualElement;
+        root.Clear();
 
-        var urpAssetInputs = new VisualElement()
+        var assetInputs = new VisualElement();
+        assetInputs.style.flexDirection = FlexDirection.Row;
+
+        assetInputs.Add(new Label("High Quality:"));
+
+        var objectField = new ObjectField
         {
-            style =
-            {
-                flexDirection = FlexDirection.Row,
-            }
+            objectType = typeof(RenderPipelineAsset)
         };
-        
-    
-        urpAssetInputs.Add(new Label()
-        {
-            text = "High Quality:"
-                
-        });
+        objectField.style.width = 300;
+        assetInputs.Add(objectField);
 
-        urpAssetInputs.Add(new ObjectField()
-        {
-            objectType = typeof(UniversalRenderPipelineAsset),
-            style = 
-            {
-                width = 300
-            }
-        });
-
-        urpAssetInputs.Add(new Toggle()
-        {
-
-        });
-
-        root.Add(urpAssetInputs);
+        assetInputs.Add(new Toggle());
+        root.Add(assetInputs);
     }
-
 }
