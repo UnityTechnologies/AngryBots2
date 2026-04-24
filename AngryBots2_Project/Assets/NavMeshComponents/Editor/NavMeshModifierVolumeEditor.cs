@@ -132,6 +132,7 @@ namespace UnityEditor.AI
             }
         }
 
+        [MenuItem("GameObject/AI/NavMesh Modifier Volume", false, 2001)]
         static public void CreateNavMeshModifierVolume(MenuCommand menuCommand)
         {
             var parent = menuCommand.context as GameObject;

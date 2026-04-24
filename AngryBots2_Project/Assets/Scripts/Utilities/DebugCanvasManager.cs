@@ -1,6 +1,7 @@
-using UnityEngine;
-using UnityEngine.Rendering;
+﻿using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class DebugCanvasManager : MonoBehaviour
 {
@@ -10,17 +11,17 @@ public class DebugCanvasManager : MonoBehaviour
     public GameObject postProcessingVolumes;
 
     [System.Serializable]
-    public struct LWRPAssetSettings
+    public struct UniversalAssetSettings
     {
         public string qualityName;
-        public RenderPipelineAsset qualityRenderPipelineAsset;
+        public UniversalRenderPipelineAsset qualityRenderPipelineAsset;
         public GameObject qualitySelectedDisplay;
     }
 
     [Header("LWRP Asset Switch Settings")]
-    public LWRPAssetSettings[] lwrpAssetSettings;
-    private int currentLWRPAssetID = 2;
-    public Text currentLWRPAssetInfo;
+    public UniversalAssetSettings[] lwrpAssetSettings;
+    private int currentURPAssetID = 2; // High
+    public Text currentURPAssetInfo;
 
     void Start()
     {
@@ -50,18 +51,29 @@ public class DebugCanvasManager : MonoBehaviour
 
     public void SwitchLWRPAsset(int newAssetID)
     {
+
         GraphicsSettings.renderPipelineAsset = lwrpAssetSettings[newAssetID].qualityRenderPipelineAsset;
         UpdateLWRPAssetUI(newAssetID);
+
     }
 
     void UpdateLWRPAssetUI(int newAssetID)
     {
-        lwrpAssetSettings[currentLWRPAssetID].qualitySelectedDisplay.SetActive(false);
-        currentLWRPAssetID = newAssetID;
-        lwrpAssetSettings[currentLWRPAssetID].qualitySelectedDisplay.SetActive(true);
 
-        RenderPipelineAsset asset = GraphicsSettings.renderPipelineAsset;
-        string assetInfoString = asset != null ? "Render Pipeline: " + asset.name : "Render Pipeline: Built-in";
-        currentLWRPAssetInfo.text = assetInfoString;
+        lwrpAssetSettings[currentURPAssetID].qualitySelectedDisplay.SetActive(false);
+        currentURPAssetID = newAssetID;
+        lwrpAssetSettings[currentURPAssetID].qualitySelectedDisplay.SetActive(true);
+
+
+        UniversalRenderPipelineAsset asset = UniversalRenderPipeline.asset;
+
+        string assetInfoString =
+            "HDR: " + asset.supportsHDR;
+
+        currentURPAssetInfo.text = assetInfoString;
+
     }
+
+
+    
 }
